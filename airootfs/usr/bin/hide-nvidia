@@ -5,7 +5,7 @@
 if grep -qw "nouveau-boot" /proc/cmdline; then
 
     # Safety check: Only touch anything if an Nvidia GPU is physically present
-    if lspci -qn | grep -q "0300: 10de"; then
+    if lspci -n | grep -q " 0300: 10de:"; then
 
         # Dynamically bypass the built-in blacklist from nvidia-utils
         mkdir -p /run/modprobe.d

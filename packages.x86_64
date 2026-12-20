@@ -187,13 +187,11 @@ memtest86+-efi
 mkinitcpio-archiso
 mkinitcpio-nfs-utils
 nbd
-pv
 syslinux
 python-toml
 
 ## Live iso tools
 clonezilla
-efitools
 fsarchiver
 gpart
 gparted

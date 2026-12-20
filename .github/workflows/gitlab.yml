@@ -11,8 +11,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: gitlab-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
+    # The mirror target is the upstream GitLab namespace; forks have no token for it
+    if: github.repository_owner == 'endeavouros-team'
     runs-on: ubuntu-latest
     steps:
       - name: Mirror repository to GitLab

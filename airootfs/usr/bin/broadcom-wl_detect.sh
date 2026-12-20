@@ -18,7 +18,8 @@ chip_names=(
 )
 
 wifi_devices=$(lspci -nn | grep -iP 'network|wireless' | grep 'Broadcom')
-[ -e broadcom.txt ] && wifi_devices=$(< broadcom.txt)   # TESTING!!!
+# Testing only: BROADCOM_WL_TESTFILE=/path/to/lspci-output broadcom-wl_detect.sh
+[[ -n "$BROADCOM_WL_TESTFILE" && -r "$BROADCOM_WL_TESTFILE" ]] && wifi_devices=$(< "$BROADCOM_WL_TESTFILE")
 
 if [[ -z "$wifi_devices" ]]; then
     # No devices, just log and silently exit
@@ -36,7 +37,7 @@ log ""
 supported_found=0
 
 while read -r line; do
-    id=$(echo "$line" | grep -oP '[K[0-9a-f]{4}:[0-9a-f]{4}(?=])')
+    id=$(echo "$line" | grep -oP '\[\K[0-9a-f]{4}:[0-9a-f]{4}(?=\])')
     log "Detected PCI ID: $id"
 
     if [[ -n "$id" ]]; then
