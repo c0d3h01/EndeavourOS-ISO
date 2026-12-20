@@ -21,12 +21,14 @@ EOF
         # Force immediate loading of the nouveau driver
         modprobe nouveau 2>/dev/null
 
-        # Remove Nvidia Driver files on the fly to prevent accidental loading
-        rm -f /etc/modules-load.d/nvidia-utils.conf
-        rm -f /etc/udev/rules.d/60-nvidia.rules
-        rm -f /etc/glvnd/egl_vendor.d/10_nvidia.json
-        rm -f /etc/egl/egl_external_platform.d/15_nvidia_gbm.json
-        rm -f /etc/vulkan/icd.d/nvidia_icd.json
+        # Mask the nvidia-utils udev rule (/usr/lib/udev/rules.d/60-nvidia.rules)
+        # for this boot only: a /dev/null link in /run overrides /usr/lib and
+        # nothing under /usr is modified.
+        mkdir -p /run/udev/rules.d
+        ln -sf /dev/null /run/udev/rules.d/60-nvidia.rules
+        # The NVIDIA EGL vendor and Vulkan ICD files (under /usr/share) are kept
+        # out by the variables below, which restrict GLVND and the Vulkan loader
+        # to the Mesa/NVK files.
 
         # Export global environment variables for login shells (TTY/startx)
         # Includes explicit Vulkan driver selection for Mesa (NVK)

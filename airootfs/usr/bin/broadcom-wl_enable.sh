@@ -30,7 +30,9 @@ if ! pacman -Q broadcom-wl-dkms &>/dev/null; then
         show_error "Failed to install broadcom-wl-dkms package."
 fi
 
-sudo rmmod b43 b43legacy bcm43xx bcma brcm80211 brcmfmac brcmsmac ssb tg3 wl 2>/dev/null
+# Unload in-kernel Broadcom WLAN drivers that conflict with wl.
+# (Not tg3: that is the Broadcom Ethernet driver and unrelated to WiFi.)
+sudo rmmod b43 b43legacy bcm43xx bcma brcm80211 brcmfmac brcmsmac ssb wl 2>/dev/null
 sudo depmod -a
 
 sudo modprobe wl                      || show_error "Failed to load wl module."
